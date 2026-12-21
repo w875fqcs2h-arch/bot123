@@ -1,0 +1,23 @@
+{
+  "game_window_title": "Drakensang Online",
+  "poll_interval": 0.1,
+  "skill_rotation": ["1", "2", "3", "4"],
+  "global_cooldown": 1.5,
+  "skill_cooldowns": {},
+  "potion_key": "5",
+  "potion_health_threshold": 0.35,
+  "potion_cooldown": 5.0,
+  "loot_key": "l",
+  "loot_interval": 0.5,
+  "loot_hold_seconds": 2.0,
+  "move_hold_key": "w",
+  "move_step_seconds": 1.0,
+  "combat_timeout": 2.0,
+  "templates_dir": "templates",
+  "template_threshold": 0.85,
+  "health_bar": {
+    "region": [100, 100, 200, 12],
+    "lower": [0, 0, 150],
+    "upper": [80, 80, 255]
+  }
+}
