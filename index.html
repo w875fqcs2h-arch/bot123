@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drakensang Farmplaner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Offline-Planer</p>
+    <h1>Drakensang Farmplaner</h1>
+    <p>Dungeons, Loot und Zonenwechsel planen – ohne Verbindung zum Spiel und ohne Spielsteuerung.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="places-heading">
+      <div class="section-heading">
+        <h2 id="places-heading">Zonen &amp; Dungeons</h2>
+        <p>Erfasse Orte mit Dauer und Loot-Notizen.</p>
+      </div>
+      <form id="place-form" class="form-grid">
+        <div class="field">
+          <label for="place-name">Name</label>
+          <input id="place-name" name="name" type="text" required maxlength="120" placeholder="z. B. Dungeon oder Zone">
+        </div>
+        <div class="field">
+          <label for="place-kind">Typ</label>
+          <select id="place-kind" name="kind">
+            <option value="dungeon">Dungeon</option>
+            <option value="zone">Zone / Reise</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="place-zone">Zone</label>
+          <input id="place-zone" name="zone" type="text" maxlength="120" placeholder="Zugehörige Zone">
+        </div>
+        <div class="field">
+          <label for="place-duration">Dauer in Minuten</label>
+          <input id="place-duration" name="durationMinutes" type="number" min="0" step="1" value="0" required>
+        </div>
+        <div class="field field-wide">
+          <label for="place-loot">Loot-Notizen</label>
+          <input id="place-loot" name="loot" type="text" maxlength="300" placeholder="z. B. besondere Items oder Währung">
+        </div>
+        <div class="field field-wide">
+          <label for="place-notes">Weitere Notizen</label>
+          <textarea id="place-notes" name="notes" rows="2" maxlength="500" placeholder="Weg, Gruppengröße oder sonstiges"></textarea>
+        </div>
+        <button class="primary" type="submit">Ort hinzufügen</button>
+      </form>
+      <div id="place-list" class="card-list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="routes-heading">
+      <div class="section-heading">
+        <h2 id="routes-heading">Farmrouten</h2>
+        <p>Stelle die Reihenfolge der Stopps selbst zusammen.</p>
+      </div>
+      <form id="route-form" class="inline-form">
+        <div class="field field-grow">
+          <label for="route-name">Routenname</label>
+          <input id="route-name" type="text" required maxlength="120" placeholder="z. B. Abend-Farmroute">
+        </div>
+        <button class="primary" type="submit">Route anlegen</button>
+      </form>
+      <div id="route-list" class="card-list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="data-heading">
+      <div class="section-heading">
+        <h2 id="data-heading">Deine Daten</h2>
+        <p>Alles bleibt lokal in diesem Browser. Exportiere regelmäßig eine Sicherungskopie.</p>
+      </div>
+      <div class="button-row">
+        <button id="export-data" type="button">JSON exportieren</button>
+        <label class="button file-button" for="import-data">JSON importieren</label>
+        <input id="import-data" type="file" accept="application/json,.json">
+        <button id="load-example" type="button">Beispieldaten laden</button>
+        <button id="reset-data" class="danger" type="button">Alle Daten löschen</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lokal gespeichert · keine Spielautomation · keine Netzwerkverbindung nötig</p>
+  </footer>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <noscript>Bitte aktiviere JavaScript, um den Planer zu verwenden.</noscript>
+  <script src="planner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
