@@ -1,0 +1,10 @@
+{
+  "name": "drakensang-farmplaner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-Farmrouten- und Dungeonplaner ohne Spielsteuerung",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check planner.js && node --check app.js"
+  }
+}
